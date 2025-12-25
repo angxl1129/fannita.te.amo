@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Carta para Fanny ❄️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(135deg, #ffd6e8 0%, #c5e3f6 50%, #e8d5f2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            padding: 10px;
+        }
+
+        /* Copos de nieve mejorados */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: white;
+            font-size: 1.2em;
+            opacity: 0.8;
+            animation: fall linear infinite;
+            z-index: 1;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Sobre inicial mejorado para móvil */
+        .envelope-wrapper {
+            position: relative;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            filter: drop-shadow(0 20px 50px rgba(139, 101, 67, 0.3));
+            max-width: 90vw;
+        }
+
+        .envelope-wrapper:active {
+            transform: scale(0.95);
+        }
+
+        .envelope {
+            width: min(350px, 85vw);
+            height: min(230px, 55vw);
+            position: relative;
+            z-index: 10;
+        }
+
+        .envelope-flap {
+            width: 0;
+            height: 0;
+            border-left: min(175px, 42.5vw) solid transparent;
+            border-right: min(175px, 42.5vw) solid transparent;
+            border-bottom: min(140px, 34vw) solid #d4b896;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transform-origin: top center;
+            transition: transform 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 3;
+            box-shadow: 0 8px 25px rgba(139, 101, 67, 0.3);
+        }
+
+        .envelope-flap::before {
+            content: '💌';
+            position: absolute;
+            top: min(50px, 12vw);
+            left: min(-20px, -5vw);
+            font-size: min(2.5em, 8vw);
+            animation: heartbeat 1.5s infinite;
+            filter: drop-shadow(0 5px 10px rgba(139, 101, 67, 0.4));
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        .envelope-body {
+            width: min(350px, 85vw);
+            height: min(200px, 48vw);
+            background: linear-gradient(135deg, #f5e6d3 0%, #e8d5c0 100%);
+            position: absolute;
+            bottom: 0;
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 20px 50px rgba(139, 101, 67, 0.4);
+            border: 3px solid #d4b896;
+            overflow: hidden;
+        }
+
+        .envelope-body::before {
+            content: '✨';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: min(3.5em, 10vw);
+            opacity: 0.3;
+            animation: sparkle 2s infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0.2; transform: translate(-50%, -50%) scale(1); }
+            50% { opacity: 0.5; transform: translate(-50%, -50%) scale(1.2); }
+        }
+
+        .envelope-wrapper.open .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        .click-text {
+            position: absolute;
+            bottom: min(-70px, -15vw);
+            left: 50%;
+            transform: translateX(-50%);
+            color: #8b6543;
+            font-size: min(1.3em, 5vw);
+            font-family: 'Dancing Script', cursive;
+            font-weight: 700;
+            animation: pulse 2s infinite;
+            text-shadow: 2px 2px 8px rgba(139, 101, 67, 0.3);
+            white-space: nowrap;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: translateX(-50%) scale(1); }
+            50% { opacity: 0.7; transform: translateX(-50%) scale(1.05); }
+        }
+
+        /* Carta mejorada para móvil */
+        .letter {
+            display: none;
+            max-width: min(850px, 95vw);
+            background: linear-gradient(to bottom, #faf6f0, #f5f0e8, #f0ebe3);
+            padding: min(50px, 8vw) min(30px, 6vw);
+            border-radius: 15px;
+            box-shadow: 0 30px 80px rgba(139, 101, 67, 0.3), inset 0 0 100px rgba(212, 184, 150, 0.1);
+            position: relative;
+            animation: letterAppear 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 10;
+            margin: 10px;
+            border: 4px solid #d4b896;
+            overflow-y: auto;
+            max-height: 90vh;
+        }
+
+        .letter::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 31px,
+                    rgba(212, 184, 150, 0.1) 31px,
+                    rgba(212, 184, 150, 0.1) 32px
+                );
+            pointer-events: none;
+        }
+
+        .letter.show {
+            display: block;
+        }
+
+        @keyframes letterAppear {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .letter-header {
+            text-align: center;
+            margin-bottom: min(30px, 6vw);
+            position: relative;
+        }
+
+        .letter-header h1 {
+            font-size: min(3em, 10vw);
+            color: #8b6543;
+            margin-bottom: 10px;
+            font-family: 'Dancing Script', cursive;
+            text-shadow: 2px 2px 4px rgba(139, 101, 67, 0.2);
+        }
+
+        .letter-header p {
+            color: #a0826d;
+            font-style: italic;
+            font-size: min(1.2em, 5vw);
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Galería de fotos responsive */
+        .photo-gallery {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: min(15px, 3vw);
+            margin: min(30px, 6vw) 0;
+            flex-wrap: wrap;
+        }
+
+        .photo-container {
+            width: min(120px, 22vw);
+            height: min(120px, 22vw);
+            position: relative;
+            animation: floatPhoto 3s ease-in-out infinite;
+            filter: drop-shadow(0 8px 20px rgba(139, 101, 67, 0.3));
+            transition: all 0.3s ease;
+        }
+
+        .photo-container:active {
+            transform: scale(1.1);
+        }
+
+        .photo-container:nth-child(1) { animation-delay: 0s; }
+        .photo-container:nth-child(2) { animation-delay: 0.5s; }
+        .photo-container:nth-child(3) { animation-delay: 1s; }
+        .photo-container:nth-child(4) { animation-delay: 1.5s; }
+
+        @keyframes floatPhoto {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .heart-shape {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            clip-path: path('M75,135 C75,135 15,95 15,60 C15,35 35,15 60,15 C75,15 85,25 75,40 C65,25 55,15 40,15 C15,35 15,60 15,95 C15,95 75,135 75,135 C75,135 135,95 135,60 C135,35 115,15 90,15 C75,15 65,25 75,40 C85,25 95,15 110,15 C135,35 135,60 135,95 C135,95 75,135 75,135 Z');
+        }
+
+        .letter-content {
+            line-height: 2;
+            color: #5a4a3a;
+            font-size: min(1.1em, 4.5vw);
+            text-align: justify;
+            position: relative;
+            z-index: 1;
+        }
+
+        .letter-content p {
+            margin-bottom: min(25px, 5vw);
+            animation: fadeInUp 1.2s ease backwards;
+            position: relative;
+        }
+
+        .letter-content p::first-letter {
+            font-size: 2.5em;
+            color: #8b6543;
+            font-weight: bold;
+            float: left;
+            line-height: 0.8;
+            margin-right: 5px;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .letter-content p:nth-child(1) { animation-delay: 0.3s; }
+        .letter-content p:nth-child(2) { animation-delay: 0.5s; }
+        .letter-content p:nth-child(3) { animation-delay: 0.7s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .signature {
+            text-align: right;
+            font-family: 'Dancing Script', cursive;
+            font-size: min(1.6em, 6vw);
+            color: #8b6543;
+            margin-top: min(40px, 8vw);
+            animation: fadeInUp 1.2s ease 0.9s backwards;
+            text-shadow: 2px 2px 4px rgba(139, 101, 67, 0.2);
+        }
+
+        /* Decoraciones optimizadas para móvil */
+        .hearts {
+            position: fixed;
+            font-size: min(2em, 6vw);
+            animation: floatHeart 5s ease-in-out infinite;
+            opacity: 0.7;
+            z-index: 1;
+            filter: drop-shadow(0 0 10px rgba(255, 105, 180, 0.6));
+            pointer-events: none;
+        }
+
+        @keyframes floatHeart {
+            0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+            25% { transform: translateY(-20px) rotate(10deg) scale(1.1); }
+            50% { transform: translateY(-10px) rotate(-5deg) scale(0.95); }
+            75% { transform: translateY(-15px) rotate(5deg) scale(1.05); }
+        }
+
+        .decoration {
+            position: absolute;
+            font-size: min(2.5em, 8vw);
+            opacity: 0.4;
+            animation: rotate 8s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .music-note {
+            position: fixed;
+            bottom: min(20px, 4vw);
+            right: min(20px, 4vw);
+            background: linear-gradient(135deg, #ff69b4, #87ceeb);
+            color: white;
+            padding: min(12px, 3vw) min(20px, 5vw);
+            border-radius: 50px;
+            font-size: min(1em, 4vw);
+            animation: musicPulse 2s infinite;
+            z-index: 100;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.5);
+            font-family: 'Dancing Script', cursive;
+            font-weight: 700;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .music-note:active {
+            transform: scale(0.95);
+        }
+
+        @keyframes musicPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 10px 30px rgba(255, 105, 180, 0.5); }
+            50% { transform: scale(1.05); box-shadow: 0 15px 40px rgba(255, 105, 180, 0.7); }
+        }
+
+        /* Estrellas optimizadas */
+        .star {
+            position: fixed;
+            font-size: min(1.5em, 5vw);
+            animation: twinkle 2s infinite;
+            z-index: 1;
+            filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.8));
+            pointer-events: none;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.3); }
+        }
+
+        /* Partículas optimizadas */
+        .particle {
+            position: fixed;
+            width: min(8px, 2vw);
+            height: min(8px, 2vw);
+            background: radial-gradient(circle, #ff69b4, transparent);
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: particleFloat 6s ease-in-out infinite;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes particleFloat {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(20px, -30px); }
+            50% { transform: translate(-15px, -60px); }
+            75% { transform: translate(25px, -90px); }
+        }
+
+        /* Mejoras para scroll en móvil */
+        .letter::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .letter::-webkit-scrollbar-track {
+            background: rgba(212, 184, 150, 0.2);
+            border-radius: 10px;
+        }
+
+        .letter::-webkit-scrollbar-thumb {
+            background: #d4b896;
+            border-radius: 10px;
+        }
+
+        /* Control de música mejorado */
+        .music-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .music-icon {
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .music-note.playing .music-icon {
+            animation: musicBounce 0.6s infinite;
+        }
+
+        @keyframes musicBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Audio de fondo -->
+    <audio id="backgroundMusic" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/03/10/audio_d1718ab41b.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Decoraciones de fondo -->
+    <div class="hearts" style="top: 10%; left: 10%;">💕</div>
+    <div class="hearts" style="top: 20%; right: 15%; animation-delay: 1s;">💖</div>
+    <div class="hearts" style="bottom: 15%; left: 20%; animation-delay: 2s;">💗</div>
+    <div class="hearts" style="bottom: 25%; right: 10%; animation-delay: 1.5s;">💝</div>
+    
+    <div class="star" style="top: 15%; left: 25%;">✨</div>
+    <div class="star" style="top: 30%; right: 20%; animation-delay: 1s;">⭐</div>
+    <div class="star" style="bottom: 20%; left: 15%; animation-delay: 0.5s;">✨</div>
+    <div class="star" style="bottom: 35%; right: 25%; animation-delay: 1.5s;">⭐</div>
+
+    <!-- Partículas -->
+    <div class="particle" style="top: 20%; left: 30%;"></div>
+    <div class="particle" style="top: 40%; right: 20%; animation-delay: 2s;"></div>
+    <div class="particle" style="bottom: 30%; left: 40%; animation-delay: 1s;"></div>
+
+    <!-- Sobre inicial -->
+    <div class="envelope-wrapper" id="envelopeWrapper">
+        <div class="envelope">
+            <div class="envelope-flap"></div>
+            <div class="envelope-body"></div>
+        </div>
+        <div class="click-text">Toca para abrir ❄️✨</div>
+    </div>
+
+    <!-- Carta -->
+    <div class="letter" id="letter">
+        <div class="decoration" style="top: 10px; left: 10px;">❄️</div>
+        <div class="decoration" style="top: 10px; right: 10px; animation-delay: 2s;">🎄</div>
+        <div class="decoration" style="bottom: 10px; left: 10px; animation-delay: 4s;">⛄</div>
+        <div class="decoration" style="bottom: 10px; right: 10px; animation-delay: 6s;">🎁</div>
+        
+        <div class="letter-header">
+            <h1>Para Fanny 💌</h1>
+            <p>Feliz Navidad mi amor ✨</p>
+        </div>
+
+        <!-- Galería de fotos -->
+        <div class="photo-gallery">
+            <div class="photo-container">
+                <div class="heart-shape" style="background-image: url('https://via.placeholder.com/150/ff69b4/ffffff?text=💕');"></div>
+            </div>
+            <div class="photo-container">
+                <div class="heart-shape" style="background-image: url('https://via.placeholder.com/150/87ceeb/ffffff?text=👁️');"></div>
+            </div>
+            <div class="photo-container">
+                <div class="heart-shape" style="background-image: url('https://via.placeholder.com/150/dda0dd/ffffff?text=✨');"></div>
+            </div>
+            <div class="photo-container">
+                <div class="heart-shape" style="background-image: url('https://via.placeholder.com/150/ffb6c1/ffffff?text=🍐');"></div>
+            </div>
+        </div>
+        
+        <div class="letter-content">
+            <p>Hola mi amor, soy medio malo escribiendo cartas jajaja pero ahí te va, eres neta una persona increíble, neta wow, eres una niña hermosa en todos los aspectos, amo todo de ti, tus abrazos, tus besos, tus ojos, tu voz, tu personalidad, tus regalos netaaa todoo y se que esto es poquito a comparación de todo lo que me has dado tu, pero de verdad esto viene desde mi corazoncito.</p>
+            
+            <p>Aprendí muchas cosas contigo, pasé momentos muy bonitos de verdad, me enseñaste demasiado y neta créeme que siempre te lo voy a agradecer. He visto tu cambio de ser una persona muy triste a ser una persona feliz y de verdad me alegra ser parte de eso mi vida, aunque tal vez no lo veas mejoraste muchísimooo amooor muchisimooo y créeme que en cada pasito he estado yo y en cada pasito que des estaré para felicitarte mi amor, por que como una vez te dije, arriba te va a sobrar gente.</p>
+            
+            <p>Muchas veces en las que he estado mal tu estás ahí y de verdad nunca había experimentado esto, me enamoré de cada parte de ti, amo todoooo todoooo neta, todooo amo tus enojos, tu risa, la forma en la que simplemente existes me mata. Espero que esta navidad la pases super y ojalá las próximas estemos juntos, te amo demasiado mi niña de ojitos bonitos, nunca olvides que tienes a un niño que te ama demasiado aunque a veces está medio tonto, pero de verdad te ama y quiero lo mejor para ti my love te amoooo te amoooo corazon de meloooon mi amoor loviu .</p>
+            
+            <div class="signature">
+                Loviuuuu mi amoooor ❤️<br>
+                Feliz Navidad 🎄✨
+            </div>
+        </div>
+    </div>
+
+    <div class="music-note" id="musicControl">
+        <span class="music-icon">🎵</span> Say Yes to Heaven
+    </div>
+
+    <script>
+        // Crear copos de nieve optimizados para móvil
+        function createSnowflakes() {
+            const snowflakes = ['❄', '❅', '❆'];
+            const count = window.innerWidth < 768 ? 10 : 20;
+            
+            for (let i = 0; i < count; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.classList.add('snowflake');
+                snowflake.innerHTML = snowflakes[Math.floor(Math.random() * snowflakes.length)];
+                snowflake.style.left = Math.random() * 100 + '%';
+                snowflake.style.animationDuration = (Math.random() * 3 + 5) + 's';
+                snowflake.style.animationDelay = Math.random() * 5 + 's';
+                snowflake.style.fontSize = (Math.random() * 0.5 + 0.8) + 'em';
+                document.body.appendChild(snowflake);
+            }
+        }
+
+        createSnowflakes();
+
+        // Abrir sobre y mostrar carta
+        const envelopeWrapper = document.getElementById('envelopeWrapper');
+        const letter = document.getElementById('letter');
+        const music = document.getElementById('backgroundMusic');
+        const musicControl = document.getElementById('musicControl');
+        let isPlaying = false;
+
+        // Función para abrir el sobre
+        envelopeWrapper.addEventListener('click', function() {
+            this.classList.add('open');
+            
+            // Intentar reproducir música
+            music.play().then(() => {
+                isPlaying = true;
+                musicControl.classList.add('playing');
+            }).catch(e => console.log('Audio necesita interacción del usuario'));
+            
+            setTimeout(() => {
+                this.style.display = 'none';
+                letter.classList.add('show');
+            }, 1000);
+        });
+
+        // Control de música mejorado
+        musicControl.addEventListener('click', function(e) {
+            e.stopPropagation();
+            
+            if (isPlaying) {
+                music.pause();
+                this.classList.remove('playing');
+                isPlaying = false;
+            } else {
+                music.play().then(() => {
+                    this.classList.add('playing');
+                    isPlaying = true;
+                }).catch(e => console.log('Error al reproducir'));
+            }
+        });
+
+        // Reducir animaciones en móviles de gama baja
+        if (window.innerWidth < 768 || navigator.hardwareConcurrency < 4) {
+            // Reducir corazones flotantes dinámicos
+            const heartInterval = setInterval(() => {
+                const heart = document.createElement('div');
+                heart.innerHTML = ['💕', '💖'][Math.floor(Math.random() * 2)];
+                heart.style.position = 'fixed';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = Math.random() * 100 + '%';
+                heart.style.fontSize = '1.5em';
+                heart.style.opacity = '0';
+                heart.style.transition = 'opacity 2s, transform 2s';
+                heart.style.pointerEvents = 'none';
+                heart.style.zIndex = '1';
+                document.body.appendChild(heart);
+                
+                setTimeout(() => {
+                    heart.style.opacity = '0.5';
+                    heart.style.transform = 'translateY(-30px)';
+                }, 100);
+                
+                setTimeout(() => {
+                    heart.remove();
+                }, 2000);
+            }, 5000);
+        } else {
+            // Animaciones completas para dispositivos potentes
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.innerHTML = ['💕', '💖', '💗', '💝'][Math.floor(Math.random() * 4)];
+                heart.style.position = 'fixed';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = Math.random() * 100 + '%';
+                heart.style.fontSize = '2em';
+                heart.style.opacity = '0';
+                heart.style.transition = 'opacity 2s, transform 2s';
+                heart.style.pointerEvents = 'none';
+                heart.style.zIndex = '1';
+                document.body.appendChild(heart);
+                
+                setTimeout(() => {
+                    heart.style.opacity = '0.6';
+                    heart.style.transform = 'translateY(-50px)';
+                }, 100);
+                
+                setTimeout(() => {
+                    heart.remove();
+                }, 2000);
+            }, 3000);
+        }
+
+        // Prevenir zoom en iOS
+        document.addEventListener('gesturestart', function(e) {
+            e.preventDefault();
+        });
+    </script>
+</body>
+</html>
